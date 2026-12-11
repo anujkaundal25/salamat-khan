@@ -7,6 +7,7 @@ import Services from "@/components/Services";
 import CreativeProcess from "@/components/CreativeProcess";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import FaceBuddy from "@/components/FaceBuddy";
 export default function Home() {
   return (
     <>
@@ -21,6 +22,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <FaceBuddy />
     </>
   );
 }
