@@ -8,6 +8,7 @@ import CreativeProcess from "@/components/CreativeProcess";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import FaceBuddy from "@/components/FaceBuddy";
+import PinIntro from "@/components/PinIntro";
 export default function Home() {
   return (
     <>
@@ -23,6 +24,7 @@ export default function Home() {
       </main>
       <Footer />
       <FaceBuddy />
+      <PinIntro />
     </>
   );
 }

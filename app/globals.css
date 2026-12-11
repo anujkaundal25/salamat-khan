@@ -1,12 +1,14 @@
 @tailwind base;@tailwind components;@tailwind utilities;
+:root{--c-cream:253 243 234;--c-sand:248 230 214;--c-brand:143 69 19;--c-ink:42 20 9;--c-muted:107 85 71;--c-paper:255 255 255;--c-deep:42 20 9}
+.dark{--c-cream:24 16 12;--c-sand:48 32 22;--c-brand:184 98 40;--c-ink:246 232 218;--c-muted:190 168 150;--c-paper:38 26 19;--c-deep:110 52 16;color-scheme:dark}
 html{scroll-behavior:smooth}
 body{@apply bg-cream text-ink font-sans overflow-x-hidden}
 section{scroll-margin-top:80px}
 .pill{@apply inline-block rounded-full border border-brand/60 px-5 py-1.5 text-sm font-semibold}
 .btn{@apply inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold transition duration-300 hover:-translate-y-0.5}
-.btn-fill{@apply bg-brand text-white hover:bg-ink}
+.btn-fill{@apply bg-brand text-white hover:bg-deep}
 .btn-line{@apply border border-brand/60 hover:bg-brand hover:text-white}
-.card{@apply rounded-3xl bg-white/50 backdrop-blur-sm shadow-[0_10px_40px_rgba(143,69,19,0.08)]}
+.card{@apply rounded-3xl bg-paper/50 backdrop-blur-sm shadow-[0_10px_40px_rgba(143,69,19,0.08)]}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 .blob{@apply absolute rounded-full bg-sand -z-0 pointer-events-none}
@@ -32,3 +34,16 @@ main{animation:load .7s ease}
 @media (prefers-reduced-motion: reduce) {
   .face-bob { animation: none; }
 }
+
+/* Pin particle intro: if JS never runs, fade the cover away anyway */
+@keyframes pin-intro-fallback { to { opacity: 0; visibility: hidden; } }
+.pin-intro { animation: pin-intro-fallback .4s ease 4s forwards; }
+@media (prefers-reduced-motion: reduce) { .pin-intro { display: none; } }
+
+/* Lamp cord theme switch */
+@keyframes cord-swing-a{0%{transform:rotate(0)}20%{transform:rotate(-7deg)}45%{transform:rotate(5deg)}70%{transform:rotate(-2.5deg)}100%{transform:rotate(0)}}
+@keyframes cord-swing-b{0%{transform:rotate(0)}20%{transform:rotate(-7deg)}45%{transform:rotate(5deg)}70%{transform:rotate(-2.5deg)}100%{transform:rotate(0)}}
+.cord-swing-a{animation:cord-swing-a .9s ease-out}
+.cord-swing-b{animation:cord-swing-b .9s ease-out}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media (prefers-reduced-motion: reduce){.cord-swing-a,.cord-swing-b{animation:none}}

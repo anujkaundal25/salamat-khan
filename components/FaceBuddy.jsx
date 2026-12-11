@@ -9,16 +9,14 @@ export default function FaceBuddy() {
       type="button"
       aria-label="Hire Me"
       onClick={() => setShaking(true)}
-      className="fixed bottom-5 right-5 z-50 border-0 bg-transparent p-0 group"
+      className="fixed top-5 right-5 z-50 border-0 bg-transparent p-0 group"
     >
-      {shaking && (
-        <span className="absolute -top-9 right-2 whitespace-nowrap rounded-full border-2 border-ink bg-white px-3 py-1 text-xs font-bold text-ink shadow-[2px_2px_0_#2A1409]">
-          Please Hire Me🙏
-        </span>
-      )}
+      <span className="absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-ink bg-paper px-3 py-1 text-xs font-bold text-ink shadow-[2px_2px_0_rgb(var(--c-ink))]">
+        Please Hire Me🙏
+      </span>
       <span
         onAnimationEnd={() => setShaking(false)}
-        className={`block h-20 w-20 md:h-24 md:w-24 ${
+        className={`block h-28 w-28 md:h-52 md:w-52 ${
           shaking ? "face-shake" : "face-bob"
         }`}
       >

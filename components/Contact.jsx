@@ -14,7 +14,7 @@ export default function Contact() {
     setSent(true);
   };
   const info = [[Mail, "Email", "salamatkhan@gmail.com"], [Phone, "Phone", "+91 9999103768 | +91 9412057162"], [MapPin, "Location", "India"]];
-  const field = "w-full rounded-full border border-brand/25 bg-white/60 py-3.5 pl-12 pr-4 outline-none transition focus:border-brand";
+  const field = "w-full rounded-full border border-brand/25 bg-paper/60 py-3.5 pl-12 pr-4 outline-none transition focus:border-brand";
   return (
     <section id="contact" className="relative overflow-hidden py-20">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-2">
@@ -22,7 +22,7 @@ export default function Contact() {
           <Heading center={false} tag="Contact Me" a="Let’s Work" b="Together" text="Have a project in mind? I’d love to hear about it. Let’s create something amazing together!" />
           <div className="mt-8 space-y-5">{info.map(([I, l, v]) => (<div key={l} className="flex items-center gap-4"><span className="grid h-14 w-14 place-items-center rounded-xl bg-brand/80 text-white"><I /></span><div><p className="font-bold">{l}</p><p className="text-muted">{v}</p></div></div>))}</div>
           <p className="mb-3 mt-8 font-bold">Follow Me</p>
-          <div className="flex gap-3">{socials.map((s) => (<a key={s} href="#" className="grid h-12 w-12 place-items-center rounded-xl bg-brand font-extrabold text-white transition hover:-translate-y-1 hover:bg-ink">{s}</a>))}</div>
+          <div className="flex gap-3">{socials.map((s) => (<a key={s} href="#" className="grid h-12 w-12 place-items-center rounded-xl bg-brand font-extrabold text-white transition hover:-translate-y-1 hover:bg-deep">{s}</a>))}</div>
           <img src="/img/desk.jpg" alt="Desk with laptop" className="mt-8 hidden w-full rounded-[2.5rem] object-cover lg:block" />
         </Reveal>
         <Reveal delay={150}>

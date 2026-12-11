@@ -1,3 +1,3 @@
-module.exports={content:["./app/**/*.{js,jsx}","./components/**/*.{js,jsx}"],
-theme:{extend:{colors:{cream:"#FDF3EA",sand:"#F8E6D6",brand:"#8F4513",ink:"#2A1409",muted:"#6B5547"},
+module.exports={darkMode:"class",content:["./app/**/*.{js,jsx}","./components/**/*.{js,jsx}"],
+theme:{extend:{colors:{cream:"rgb(var(--c-cream) / <alpha-value>)",sand:"rgb(var(--c-sand) / <alpha-value>)",brand:"rgb(var(--c-brand) / <alpha-value>)",ink:"rgb(var(--c-ink) / <alpha-value>)",muted:"rgb(var(--c-muted) / <alpha-value>)",paper:"rgb(var(--c-paper) / <alpha-value>)",deep:"rgb(var(--c-deep) / <alpha-value>)",linen:"#FDF3EA"},
 fontFamily:{sans:["var(--font-jakarta)","system-ui","sans-serif"]}}},plugins:[]}

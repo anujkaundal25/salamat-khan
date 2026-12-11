@@ -14,7 +14,7 @@ export default function Hero() {
             <a href="#portfolio" className="btn btn-fill">View My Work <ArrowRight size={18} /></a>
             <a href="#contact" className="btn btn-line"><Mail size={18} /> Get in Touch</a>
           </div>
-          <div className="mt-10 flex gap-10">{items.map(([I, t]) => (<div key={t} className="text-center text-sm"><span className="mx-auto mb-2 grid h-12 w-12 place-items-center rounded-xl bg-white/70 text-brand"><I /></span>{t}</div>))}</div>
+          <div className="mt-10 flex gap-10">{items.map(([I, t]) => (<div key={t} className="text-center text-sm"><span className="mx-auto mb-2 grid h-12 w-12 place-items-center rounded-xl bg-paper/70 text-brand"><I /></span>{t}</div>))}</div>
         </div>
         <div className="overflow-hidden rounded-[3rem] shadow-[0_20px_60px_rgba(143,69,19,0.18)]"><img src="/img/hero.jpg" alt="Designer desk with SK logo" className="h-full w-full object-cover" /></div>
       </div>
