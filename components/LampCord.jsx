@@ -97,7 +97,7 @@ export default function LampCord() {
   const swingClass = swing === 0 ? "" : swing % 2 ? "cord-swing-a" : "cord-swing-b";
 
   return (
-    <div className="fixed left-5 top-16 z-40 md:left-8">
+    <div className="fixed right-5 top-5 z-40 md:right-8">
       <div className={`flex origin-top flex-col items-center ${swingClass}`}>
         {/* ceiling mount */}
         <span className="h-1.5 w-4 rounded-b-sm bg-muted/60" />
@@ -124,7 +124,7 @@ export default function LampCord() {
           className="group relative -mt-px grid h-8 w-6 cursor-grab touch-none place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-brand active:cursor-grabbing"
         >
           <span className="h-6 w-4 rounded-b-full rounded-t-md bg-brand shadow-[0_3px_8px_rgba(0,0,0,0.25)]" />
-          <span className="pointer-events-none absolute left-full top-1/2 ml-2 -translate-y-1/2 whitespace-nowrap rounded-full bg-ink px-2.5 py-1 text-xs font-semibold text-cream opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
+          <span className="pointer-events-none absolute right-full top-1/2 mr-2 -translate-y-1/2 whitespace-nowrap rounded-full bg-ink px-2.5 py-1 text-xs font-semibold text-cream opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
             {dark ? "Pull for light" : "Pull for dark"}
           </span>
         </button>
