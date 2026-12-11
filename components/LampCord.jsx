@@ -97,7 +97,7 @@ export default function LampCord() {
   const swingClass = swing === 0 ? "" : swing % 2 ? "cord-swing-a" : "cord-swing-b";
 
   return (
-    <div className="fixed right-5 top-5 z-40 md:right-8">
+    <div className="fixed right-0 top-10 z-40">
       <div className={`flex origin-top flex-col items-center ${swingClass}`}>
         {/* ceiling mount */}
         <span className="h-1.5 w-4 rounded-b-sm bg-muted/60" />
