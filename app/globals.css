@@ -47,3 +47,42 @@ main{animation:load .7s ease}
 .cord-swing-b{animation:cord-swing-b .9s ease-out}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 @media (prefers-reduced-motion: reduce){.cord-swing-a,.cord-swing-b{animation:none}}
+
+/* ---------- Project book ---------- */
+.pb-stage{perspective:2600px;display:flex;justify-content:center}
+.pb-book{position:relative;width:min(1000px,94vw);aspect-ratio:1.6/1;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.645,.045,.355,1)}
+.pb-leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.645,.045,.355,1)}
+.pb-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;container-type:size;background:#fff;color:#1b2a4a;box-shadow:0 20px 50px rgba(0,0,0,.22)}
+.pb-front{border-radius:0 1.2cqw 1.2cqw 0}
+.pb-back{transform:rotateY(180deg);border-radius:1.2cqw 0 0 1.2cqw}
+.pb-front::after,.pb-back::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:20}
+.pb-front::after{background:linear-gradient(to right,rgba(0,0,0,.18),rgba(0,0,0,0) 7%)}
+.pb-back::after{background:linear-gradient(to left,rgba(0,0,0,.18),rgba(0,0,0,0) 7%)}
+.pb-paper{position:absolute;inset:0;background:linear-gradient(135deg,#fffdf8,#f6f1e7)}
+.pb-cover{position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,#fff,#f3f5f7)}
+.pb-sh{position:absolute;pointer-events:none}
+.pb-tr{top:0;right:0;width:24%;height:18%;background:#e63946;clip-path:polygon(0 0,100% 0,100% 100%)}
+.pb-tr2{top:0;right:0;width:55%;height:55%;background:linear-gradient(225deg,rgba(230,57,70,.14),rgba(230,57,70,0) 60%);clip-path:polygon(30% 0,100% 0,100% 70%)}
+.pb-line{position:absolute;top:0;right:22%;width:1px;height:40%;background:#e63946;transform:rotate(-38deg);transform-origin:top}
+.pb-bl{left:0;bottom:0;width:30%;height:24%;background:linear-gradient(45deg,#0f7f78,#1fa79a);clip-path:polygon(0 0,100% 100%,0 100%)}
+.pb-bl2{left:0;bottom:0;width:60%;height:65%;background:linear-gradient(45deg,rgba(31,167,154,.18),rgba(31,167,154,0) 55%);clip-path:polygon(0 0,100% 100%,0 100%)}
+.pb-pale{right:-10%;top:25%;width:40%;height:40%;background:rgba(230,57,70,.05);transform:rotate(45deg)}
+.pb-frame{position:absolute;inset:2.6cqw;border:1px solid rgba(27,42,74,.35);border-radius:2.2cqw;pointer-events:none}
+.pb-logo{display:flex;align-items:center;justify-content:center;width:9cqw;height:9cqw;text-align:center;line-height:1.05;flex-shrink:0;gap:.5cqw}
+.pb-dot{display:inline-block;width:1.4cqw;height:1.4cqw;border-radius:50%}
+.pb-slot{position:relative;border-radius:1.6cqw;background:repeating-linear-gradient(45deg,rgba(27,42,74,.04) 0 6px,transparent 6px 12px);outline:1px dashed rgba(27,42,74,.15)}
+.pb-move,.pb-pop{position:absolute;inset:0}
+.pb-pop{display:block;overflow:hidden;border-radius:1.6cqw;box-shadow:0 6px 16px rgba(0,0,0,.18);background:#ddd;opacity:0;cursor:zoom-in;padding:0;border:0}
+.pb-cap{position:absolute;inset:auto 0 0 0;padding:1.4cqw 2cqw;font-size:2cqw;font-weight:700;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.7));transform:translateY(100%);transition:transform .3s}
+.pb-pop:hover .pb-cap,.pb-pop:focus-visible .pb-cap{transform:none}
+.pb-play .pb-pop{opacity:1;animation:pb-pop .5s cubic-bezier(.34,1.56,.64,1) calc(var(--i) * .12s) both}
+.pb-play .pb-move{animation:pb-place .85s cubic-bezier(.65,0,.35,1) 1.25s both}
+.pb-play .pb-move:hover{z-index:2}
+@keyframes pb-pop{from{opacity:0;transform:scale(.2) rotate(calc(var(--r) * -2))}to{opacity:1;transform:none}}
+@keyframes pb-place{from{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1.15);z-index:5}to{transform:none}}
+.pb-lb-in{animation:pb-lb .35s ease-out}
+@keyframes pb-lb{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .pb-book,.pb-leaf{transition:none}
+  .pb-play .pb-pop,.pb-play .pb-move,.pb-lb-in{animation:none}
+}

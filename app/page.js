@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import FeaturedProjects from "@/components/FeaturedProjects";
+import ProjectBook from "@/components/ProjectBook";
 import Skills from "@/components/Skills";
 import Services from "@/components/Services";
 import CreativeProcess from "@/components/CreativeProcess";
@@ -16,7 +17,8 @@ export default function Home() {
       <main>
         <Hero />
         <About />
-        <FeaturedProjects />
+        {/* <FeaturedProjects /> */}
+        <ProjectBook />
         <Skills />
         <Services />
         <CreativeProcess />
